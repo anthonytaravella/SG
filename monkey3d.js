@@ -308,12 +308,12 @@
     }
 
     // state: angles from straight down and their speeds
-    var S = { th: 0.95, thv: 0, ph: 0.7, phv: 0, yaw: -1.2 * side, yawv: 0, look: 0, t: 0, happy: 0 };
+    var S = { th: 0.6, thv: 0, ph: 0.45, phv: 0, yaw: -1.2 * side, yawv: 0, look: 0, t: 0, happy: 0 };
     var G1 = 3.4, G2 = 9;
     function step(dt) {
       S.t += dt;
-      var c1 = 0.3 + 6 * Math.max(0, Math.abs(S.th) - 0.1);
-      var tha = -G1 * Math.sin(S.th) - c1 * S.thv + 0.045 * Math.sin(S.t * 1.84) + 0.012 * Math.sin(S.t * 0.6 + 1);
+      var c1 = 0.9 + 6 * Math.max(0, Math.abs(S.th) - 0.1);
+      var tha = -G1 * Math.sin(S.th) - c1 * S.thv + 0.066 * Math.sin(S.t * 1.84) + 0.012 * Math.sin(S.t * 0.6 + 1);
       S.thv += tha * dt; S.th += S.thv * dt;
       var ax = LV * (tha * Math.cos(S.th) - S.thv * S.thv * Math.sin(S.th)), ay = LV * (tha * Math.sin(S.th) + S.thv * S.thv * Math.cos(S.th));
       var pha = -G2 * Math.sin(S.ph) - (ax * Math.cos(S.ph) + ay * Math.sin(S.ph)) / 2.4 - 2.2 * S.phv;   // his body lags the vine a little
@@ -412,7 +412,7 @@
 
     return {
       setStyle: setStyle,
-      push: function (dir) { S.thv += (dir || 1) * 0.7; S.yaw -= PI * 2 * (dir || 1); S.happy = 1.2; earT = 0; wake(); },
+      push: function (dir) { S.thv += (dir || 1) * 0.45; S.yaw -= PI * 2 * (dir || 1); S.happy = 1.2; earT = 0; wake(); },
       state: S, parts: P
     };
   };
