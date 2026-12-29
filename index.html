@@ -185,26 +185,27 @@ section{scroll-margin-top:var(--hh)}
 .big{overflow:hidden;white-space:nowrap;font:400 clamp(84px,21vw,230px)/.92 var(--display);letter-spacing:.01em;user-select:none;-webkit-user-select:none;padding-top:.1em}
 .big div{display:flex;width:max-content;animation:tape 30s linear infinite}
 .big span{padding-right:.4em}
-.games{position:relative;background:var(--black);padding:0 0 clamp(150px,18vw,210px)}
+.games{position:relative;background:var(--black);padding:0 0 clamp(120px,15vw,180px)}
 .games .big{color:#1d1d1d}
-.shelf{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,3.4vw,34px);max-width:780px;margin:clamp(18px,3vw,34px) auto 0}
-.game{position:relative;display:flex;flex-direction:column;padding:clamp(9px,1.6vw,14px);border-radius:clamp(20px,3vw,30px);background:linear-gradient(180deg,#fff 0,#fff 62%,#e6e6e6 100%);color:var(--black);text-decoration:none;box-shadow:clamp(4px,.8vw,7px) clamp(5px,1vw,9px) 0 var(--g2);transition:transform .16s}
+.shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,2.2vw,26px);max-width:940px;margin:clamp(18px,3vw,34px) auto 0}
+.game{position:relative;display:flex;flex-direction:column;padding:clamp(6px,1.2vw,12px);border-radius:clamp(15px,2.5vw,26px);background:linear-gradient(180deg,#fff 0,#fff 62%,#e6e6e6 100%);color:var(--black);text-decoration:none;box-shadow:clamp(4px,.8vw,7px) clamp(5px,1vw,9px) 0 var(--g2);transition:transform .16s}
 .game:hover{transform:translateY(-5px) rotate(-1deg)}
 .game.in{animation:pop .7s cubic-bezier(.3,1.5,.5,1) backwards}
 @keyframes pop{0%{transform:translateY(26px) scale(.94) rotate(-2deg)}}
-.ico{position:relative;display:block;border-radius:clamp(14px,2.2vw,22px);overflow:hidden;border:3px solid var(--black);aspect-ratio:1;background:var(--g1)}
+.ico{position:relative;display:block;border-radius:clamp(10px,1.8vw,17px);overflow:hidden;border:3px solid var(--black);aspect-ratio:1;background:var(--g1)}
 .ico img{display:block;width:100%;height:100%;object-fit:cover}
 .ico::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(165deg,rgba(255,255,255,.3) 0,rgba(255,255,255,.05) 30%,transparent 31%)}
 .ico::after{content:"";position:absolute;inset:-20% -60%;z-index:1;background:linear-gradient(110deg,transparent 42%,rgba(255,255,255,.6) 50%,transparent 58%);transform:translateX(-70%);animation:shine 5s ease-in-out infinite}
 .game:nth-child(2) .ico::after{animation-delay:.7s}.game:nth-child(3) .ico::after{animation-delay:1.4s}
 @keyframes shine{0%,55%{transform:translateX(-70%)}85%,100%{transform:translateX(70%)}}
-.gt{display:block;margin:clamp(10px,1.6vw,16px) 2px 0;font:400 clamp(19px,3.4vw,32px)/1.05 var(--display)}
-.gs{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:4px;margin:clamp(8px,1.4vw,14px) 2px 0}
-.gs span{display:block;font-size:clamp(9.5px,1.5vw,12px);font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#5c5c5c;line-height:1.2}
-.gs b{display:block;font:400 clamp(15px,2.8vw,24px)/1.1 var(--display);letter-spacing:0;color:var(--black);font-variant-numeric:tabular-nums}
-.play{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:clamp(10px,1.6vw,16px);padding:clamp(9px,1.4vw,13px) 10px;border-radius:999px;font:400 clamp(16px,2.2vw,20px)/1 var(--display);letter-spacing:.03em;color:var(--white);background:linear-gradient(180deg,#5a5a5a 0,#2e2e2e 46%,#0b0b0b 54%,#1c1c1c 100%)}
+.gt{display:block;margin:clamp(7px,1.3vw,14px) 2px 0;font:400 clamp(13.5px,2.5vw,26px)/1.05 var(--display)}
+.gs{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:4px;margin:clamp(6px,1.2vw,12px) 2px 0}
+.gs span{display:block;font-size:clamp(8.5px,1.1vw,11px);font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#5c5c5c;line-height:1.2}
+.gs b{display:block;font:400 clamp(13px,2.1vw,21px)/1.1 var(--display);letter-spacing:0;color:var(--black);font-variant-numeric:tabular-nums}
+.play{display:flex;align-items:center;justify-content:center;gap:clamp(5px,.7vw,8px);margin-top:clamp(7px,1.3vw,14px);padding:clamp(7px,1.1vw,12px) 6px;border-radius:999px;font:400 clamp(13px,1.8vw,18px)/1 var(--display);letter-spacing:.03em;color:var(--white);background:linear-gradient(180deg,#5a5a5a 0,#2e2e2e 46%,#0b0b0b 54%,#1c1c1c 100%)}
 .play::before{content:"";border-left:.62em solid #fff;border-block:.4em solid transparent}
 .game .fill{flex:1}
+@media (max-width:560px){.gt{min-height:2.1em}.gs{grid-template-columns:1fr;justify-content:start;gap:1px}.gs span{display:flex;align-items:baseline;gap:4px}}
 </style>
 <section class="games" id="games">
   <h2 class="sr">Our games</h2>
